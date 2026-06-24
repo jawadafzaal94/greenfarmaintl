@@ -1,0 +1,747 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .gf-root {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--color-text-primary);
+    background: var(--color-background-tertiary);
+    width: 100%;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .gf-serif { font-family: 'DM Serif Display', serif; }
+
+  /* NAV */
+  .gf-nav {
+    background: var(--color-background-primary);
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .gf-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .gf-logo-mark {
+    width: 34px; height: 34px;
+    background: #1A7A4A;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gf-logo-mark svg { width: 20px; height: 20px; }
+  .gf-logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    letter-spacing: -0.2px;
+    color: var(--color-text-primary);
+    line-height: 1.1;
+  }
+  .gf-logo-sub {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .gf-nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .gf-nav-links a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+  .gf-nav-links a:hover { color: var(--color-text-primary); }
+  .gf-nav-cta {
+    background: #1A7A4A;
+    color: #fff !important;
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* HERO */
+  .gf-hero {
+    background: #0D3D24;
+    padding: 3.5rem 2rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    min-height: 320px;
+  }
+  .gf-hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #7ED4A3;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .gf-hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1.5px;
+    background: #7ED4A3;
+  }
+  .gf-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1.25rem;
+  }
+  .gf-hero h1 em {
+    font-style: italic;
+    color: #A8E6C3;
+  }
+  .gf-hero-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 1.75rem;
+    line-height: 1.7;
+    max-width: 380px;
+  }
+  .gf-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .gf-btn-primary {
+    background: #2EAF6A;
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .gf-btn-outline {
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.85);
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    background: transparent;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  /* hero right – trust chips */
+  .gf-hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .gf-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 260px;
+  }
+  .gf-stat-card {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .gf-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    color: #fff;
+    line-height: 1;
+  }
+  .gf-stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+  .gf-cert-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .gf-cert-pill {
+    background: rgba(46,175,106,0.18);
+    border: 0.5px solid rgba(46,175,106,0.35);
+    color: #7ED4A3;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* TRUST BAR */
+  .gf-trust-bar {
+    background: #F6FBF8;
+    border-top: 0.5px solid #C5E2D3;
+    border-bottom: 0.5px solid #C5E2D3;
+    padding: 0.85rem 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .gf-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #2D6A47;
+    font-weight: 500;
+  }
+  .gf-trust-item i { font-size: 15px; color: #1A7A4A; }
+
+  /* SECTION */
+  .gf-section {
+    padding: 3rem 2rem;
+    background: var(--color-background-primary);
+  }
+  .gf-section-alt {
+    padding: 3rem 2rem;
+    background: var(--color-background-secondary);
+  }
+  .gf-section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1A7A4A;
+    margin-bottom: 0.5rem;
+  }
+  .gf-section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.65rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .gf-section-sub {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  /* MARKETS */
+  .gf-markets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .gf-market-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 10px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .gf-market-card:hover { border-color: #1A7A4A; }
+  .gf-market-flag { font-size: 2rem; margin-bottom: 8px; display: block; }
+  .gf-market-name { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+  .gf-market-skus { font-size: 12px; color: var(--color-text-secondary); }
+
+  /* PRODUCTS */
+  .gf-products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .gf-product-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .gf-product-img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    display: block;
+    background: #EAF3EE;
+    position: relative;
+    overflow: hidden;
+  }
+  .gf-product-placeholder {
+    width: 100%; height: 110px;
+    background: linear-gradient(135deg, #D4EDDE 0%, #A8D5BC 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .gf-product-body { padding: 12px; }
+  .gf-product-badge {
+    font-size: 10px; font-weight: 600;
+    color: #1A7A4A;
+    background: #EAF3EE;
+    padding: 2px 8px; border-radius: 20px;
+    display: inline-block; margin-bottom: 6px;
+  }
+  .gf-product-name { font-size: 13px; font-weight: 500; margin-bottom: 4px; line-height: 1.35; }
+  .gf-product-price { font-size: 13px; color: #1A7A4A; font-weight: 600; }
+  .gf-product-old { font-size: 11px; color: var(--color-text-tertiary); text-decoration: line-through; margin-right: 4px; }
+  .gf-product-moq { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .gf-product-cta {
+    display: block;
+    margin: 10px 12px 12px;
+    background: #1A7A4A;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 7px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    width: calc(100% - 24px);
+  }
+
+  /* WHY */
+  .gf-why {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .gf-why-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 10px;
+    padding: 1.25rem;
+    background: var(--color-background-primary);
+  }
+  .gf-why-icon {
+    width: 38px; height: 38px;
+    background: #EAF3EE;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    color: #1A7A4A;
+    font-size: 18px;
+  }
+  .gf-why-title { font-weight: 500; font-size: 14px; margin-bottom: 6px; }
+  .gf-why-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+  /* CTA BANNER */
+  .gf-cta-banner {
+    background: #1A7A4A;
+    padding: 2.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+  }
+  .gf-cta-banner h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .gf-cta-banner p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.65);
+  }
+  .gf-form-row { display: flex; gap: 8px; }
+  .gf-form-input {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    flex: 1;
+    min-width: 180px;
+    outline: none;
+  }
+  .gf-form-input::placeholder { color: rgba(255,255,255,0.45); }
+  .gf-form-submit {
+    background: #fff;
+    color: #1A7A4A;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  .gf-footer {
+    background: #0D3D24;
+    padding: 2rem 2rem 1.25rem;
+    color: rgba(255,255,255,0.55);
+    font-size: 12.5px;
+  }
+  .gf-footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 1.75rem;
+  }
+  .gf-footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .gf-footer-tagline { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.6; max-width: 220px; }
+  .gf-footer-contact { margin-top: 14px; }
+  .gf-footer-contact a { color: rgba(255,255,255,0.65); text-decoration: none; display: block; margin-bottom: 4px; font-size: 12px; }
+  .gf-footer h4 { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 10px; }
+  .gf-footer ul { list-style: none; }
+  .gf-footer ul li { margin-bottom: 7px; }
+  .gf-footer ul a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 12.5px; }
+  .gf-footer-bottom {
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+  }
+  .gf-footer-markets { display: flex; gap: 14px; }
+  .gf-footer-flag { font-size: 14px; }
+
+  /* NOTICE BANNER */
+  .gf-notice {
+    background: #FFF8E1;
+    border-bottom: 0.5px solid #F9C73A;
+    padding: 6px 2rem;
+    font-size: 11.5px;
+    color: #7A5A00;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* BLOG */
+  .gf-blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .gf-blog-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--color-background-primary);
+  }
+  .gf-blog-thumb {
+    height: 80px;
+    background: #D4EDDE;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+  }
+  .gf-blog-body { padding: 12px; }
+  .gf-blog-date { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 5px; }
+  .gf-blog-title { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--color-text-primary); margin-bottom: 6px; }
+  .gf-blog-read { font-size: 12px; color: #1A7A4A; font-weight: 500; }
+</style>
+
+<div class="gf-root">
+
+  <!-- NOTICE -->
+  <div class="gf-notice">
+    <i class="ti ti-alert-circle" aria-hidden="true"></i>
+    <strong>Issue spotted on live site:</strong> The logo currently links to a third-party Vietnamese SEO company — that link needs to be corrected to the homepage.
+  </div>
+
+  <!-- NAV -->
+  <nav class="gf-nav">
+    <div class="gf-logo">
+      <div class="gf-logo-mark">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 2C6.5 2 4 5 4 8c0 4 4 8 6 10 2-2 6-6 6-10 0-3-2.5-6-6-6z" fill="#A8E6C3"/>
+          <circle cx="10" cy="8" r="2.5" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <div class="gf-logo-text">GreenFarm</div>
+        <div class="gf-logo-sub">International</div>
+      </div>
+    </div>
+    <ul class="gf-nav-links">
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Markets</a></li>
+      <li><a href="#">Certifications</a></li>
+      <li><a href="#">News</a></li>
+    </ul>
+    <a href="#" class="gf-nav-cta"><i class="ti ti-phone" style="font-size:13px; margin-right:5px" aria-hidden="true"></i>Contact us</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="gf-hero">
+    <div>
+      <p class="gf-hero-eyebrow">Vietnam · Est. 2019</p>
+      <h1>Premium dried fruits &amp; nuts, <em>direct from Vietnam</em></h1>
+      <p class="gf-hero-body">Factory-direct cashew kernels, crispy dried fruits, and mixed vegetables — exported to the Philippines, Malaysia, and Singapore. Wholesale, B2B, and exclusive distributor opportunities available.</p>
+      <div class="gf-hero-actions">
+        <a href="#" class="gf-btn-primary">Browse products</a>
+        <a href="#" class="gf-btn-outline">Request a quote</a>
+      </div>
+    </div>
+    <div class="gf-hero-right">
+      <div class="gf-stat-grid">
+        <div class="gf-stat-card">
+          <div class="gf-stat-num">3</div>
+          <div class="gf-stat-label">Export markets</div>
+        </div>
+        <div class="gf-stat-card">
+          <div class="gf-stat-num">20+</div>
+          <div class="gf-stat-label">Product SKUs</div>
+        </div>
+        <div class="gf-stat-card">
+          <div class="gf-stat-num">B2B</div>
+          <div class="gf-stat-label">Wholesale & distributor</div>
+        </div>
+        <div class="gf-stat-card">
+          <div class="gf-stat-num">VN</div>
+          <div class="gf-stat-label">Factory-direct sourcing</div>
+        </div>
+      </div>
+      <div class="gf-cert-strip">
+        <span class="gf-cert-pill">ISO certified</span>
+        <span class="gf-cert-pill">HACCP</span>
+        <span class="gf-cert-pill">Halal</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="gf-trust-bar">
+    <div class="gf-trust-item"><i class="ti ti-truck" aria-hidden="true"></i>Free delivery from 1 tonne+</div>
+    <div class="gf-trust-item"><i class="ti ti-shield-check" aria-hidden="true"></i>Quality warranty included</div>
+    <div class="gf-trust-item"><i class="ti ti-package" aria-hidden="true"></i>2 packaging types available</div>
+    <div class="gf-trust-item"><i class="ti ti-world" aria-hidden="true"></i>PH · MY · SG · TH markets</div>
+    <div class="gf-trust-item"><i class="ti ti-certificate" aria-hidden="true"></i>HACCP &amp; Halal certified</div>
+  </div>
+
+  <!-- MARKETS -->
+  <section class="gf-section-alt">
+    <div class="gf-section-label">Where we ship</div>
+    <div class="gf-section-title">Our connected warehouses</div>
+    <p class="gf-section-sub">Click your region to browse country-specific products and pricing.</p>
+    <div class="gf-markets">
+      <div class="gf-market-card">
+        <span class="gf-market-flag">🇵🇭</span>
+        <div class="gf-market-name">Philippines</div>
+        <div class="gf-market-skus">Cashews · Dried fruit · Mixed veg</div>
+      </div>
+      <div class="gf-market-card">
+        <span class="gf-market-flag">🇲🇾</span>
+        <div class="gf-market-name">Malaysia</div>
+        <div class="gf-market-skus">Cashew kernels · Jackfruit</div>
+      </div>
+      <div class="gf-market-card">
+        <span class="gf-market-flag">🇸🇬</span>
+        <div class="gf-market-name">Singapore</div>
+        <div class="gf-market-skus">Premium dried nuts</div>
+      </div>
+      <div class="gf-market-card">
+        <span class="gf-market-flag">🇹🇭</span>
+        <div class="gf-market-name">Thailand</div>
+        <div class="gf-market-skus">Cashew kernels</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="gf-section">
+    <div class="gf-section-label">Best sellers</div>
+    <div class="gf-section-title">Popular wholesale products</div>
+    <p class="gf-section-sub">Factory-direct from Vietnam. MOQ per box. Free delivery from 1 tonne mixed orders.</p>
+    <div class="gf-products">
+      <div class="gf-product-card">
+        <div class="gf-product-placeholder">🥜</div>
+        <div class="gf-product-body">
+          <span class="gf-product-badge">13% off</span>
+          <div class="gf-product-name">Cashew WS2 — Medium split kernel</div>
+          <div class="gf-product-moq">22.68 kg / box</div>
+          <div><span class="gf-product-old">₱9,000</span><span class="gf-product-price">₱7,800</span></div>
+        </div>
+        <button class="gf-product-cta">Add to cart</button>
+      </div>
+      <div class="gf-product-card">
+        <div class="gf-product-placeholder">🌰</div>
+        <div class="gf-product-body">
+          <span class="gf-product-badge">12% off</span>
+          <div class="gf-product-name">Cashew WS1 — Super jumbo split</div>
+          <div class="gf-product-moq">22.68 kg / box</div>
+          <div><span class="gf-product-old">₱10,000</span><span class="gf-product-price">₱8,800</span></div>
+        </div>
+        <button class="gf-product-cta">Add to cart</button>
+      </div>
+      <div class="gf-product-card">
+        <div class="gf-product-placeholder">🌿</div>
+        <div class="gf-product-body">
+          <span class="gf-product-badge">10% off</span>
+          <div class="gf-product-name">Crunchy dried okra</div>
+          <div class="gf-product-moq">4 kg / box</div>
+          <div><span class="gf-product-old">₱4,000</span><span class="gf-product-price">₱3,600</span></div>
+        </div>
+        <button class="gf-product-cta">Add to cart</button>
+      </div>
+      <div class="gf-product-card">
+        <div class="gf-product-placeholder">🍈</div>
+        <div class="gf-product-body">
+          <span class="gf-product-badge">18% off</span>
+          <div class="gf-product-name">Dried mixed veg &amp; fruits</div>
+          <div class="gf-product-moq">10 kg / box</div>
+          <div><span class="gf-product-old">₱5,000</span><span class="gf-product-price">₱4,100</span></div>
+        </div>
+        <button class="gf-product-cta">Add to cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="gf-section-alt">
+    <div class="gf-section-label">Why GreenFarm</div>
+    <div class="gf-section-title">Factory-direct advantage</div>
+    <p class="gf-section-sub">Cut out the middlemen. Work directly with our Vietnam processing facility.</p>
+    <div class="gf-why">
+      <div class="gf-why-card">
+        <div class="gf-why-icon"><i class="ti ti-building-factory" aria-hidden="true"></i></div>
+        <div class="gf-why-title">Direct from the source</div>
+        <div class="gf-why-desc">Our processing plant in Vietnam means no third-party markups. You get factory prices with full traceability.</div>
+      </div>
+      <div class="gf-why-card">
+        <div class="gf-why-icon"><i class="ti ti-award" aria-hidden="true"></i></div>
+        <div class="gf-why-title">Certified quality</div>
+        <div class="gf-why-desc">HACCP, Halal, and ISO-aligned processes ensure consistent food safety standards for every shipment.</div>
+      </div>
+      <div class="gf-why-card">
+        <div class="gf-why-icon"><i class="ti ti-handshake" aria-hidden="true"></i></div>
+        <div class="gf-why-title">Exclusive distributor program</div>
+        <div class="gf-why-desc">Become the sole distributor in your territory. Ongoing support, co-marketing, and competitive margins.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="gf-section">
+    <div class="gf-section-label">News &amp; insights</div>
+    <div class="gf-section-title">Latest from the cashew market</div>
+    <p class="gf-section-sub">Industry updates, nutrition research, and market data for buyers.</p>
+    <div class="gf-blog-grid">
+      <div class="gf-blog-card">
+        <div class="gf-blog-thumb">🌏</div>
+        <div class="gf-blog-body">
+          <div class="gf-blog-date">Sep 2024</div>
+          <div class="gf-blog-title">Vietnam accounts for ~80% of global cashew exports — what this means for buyers</div>
+          <div class="gf-blog-read">Read more →</div>
+        </div>
+      </div>
+      <div class="gf-blog-card">
+        <div class="gf-blog-thumb">📊</div>
+        <div class="gf-blog-body">
+          <div class="gf-blog-date">Sep 2024</div>
+          <div class="gf-blog-title">Asia-Pacific cashew market forecast 2024–2029</div>
+          <div class="gf-blog-read">Read more →</div>
+        </div>
+      </div>
+      <div class="gf-blog-card">
+        <div class="gf-blog-thumb">🥜</div>
+        <div class="gf-blog-body">
+          <div class="gf-blog-date">Sep 2024</div>
+          <div class="gf-blog-title">Are cashews good for you? Nutrition facts and health benefits</div>
+          <div class="gf-blog-read">Read more →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="gf-cta-banner">
+    <div>
+      <h2>Ready to source directly from Vietnam?</h2>
+      <p>Register your details and Ms. Cherry will reach out within 1 business day with pricing tailored to your needs.</p>
+    </div>
+    <div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="gf-form-row">
+          <input class="gf-form-input" type="text" placeholder="Your name" />
+          <input class="gf-form-input" type="email" placeholder="Email address" />
+        </div>
+        <div class="gf-form-row">
+          <input class="gf-form-input" type="tel" placeholder="Phone / WhatsApp" style="flex:1" />
+          <button class="gf-form-submit">Get in touch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="gf-footer">
+    <div class="gf-footer-grid">
+      <div>
+        <div class="gf-footer-logo">GreenFarm International</div>
+        <div class="gf-footer-tagline">Leading exporter of premium cashew kernels and dried fruits from Vietnam to Southeast Asia.</div>
+        <div class="gf-footer-contact">
+          <a href="tel:+84869868396"><i class="ti ti-phone" style="font-size:12px;margin-right:5px" aria-hidden="true"></i>+84 869 868 396 (Ms. Cherry)</a>
+          <a href="mailto:info@greenfarmsinternational.com"><i class="ti ti-mail" style="font-size:12px;margin-right:5px" aria-hidden="true"></i>info@greenfarmsinternational.com</a>
+          <a href="#"><i class="ti ti-map-pin" style="font-size:12px;margin-right:5px" aria-hidden="true"></i>Unit 2B, Merville Access Rd, Pasay, Manila</a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Certifications</a></li>
+          <li><a href="#">Packaging &amp; loading</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#">Philippines</a></li>
+          <li><a href="#">Malaysia</a></li>
+          <li><a href="#">Singapore</a></li>
+          <li><a href="#">Thailand</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Request a quote</a></li>
+          <li><a href="#">Warranty centre</a></li>
+          <li><a href="#">Wishlist</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="gf-footer-bottom">
+      <span>© 2025 Greenfarm International Import and Export Corporation. All rights reserved.</span>
+      <div class="gf-footer-markets">
+        <span class="gf-footer-flag" title="Philippines">🇵🇭</span>
+        <span class="gf-footer-flag" title="Malaysia">🇲🇾</span>
+        <span class="gf-footer-flag" title="Singapore">🇸🇬</span>
+        <span class="gf-footer-flag" title="Thailand">🇹🇭</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
